@@ -8,6 +8,8 @@ import {
 import { getChunkMeta, getCropForChunk } from "@/lib/citations";
 import { CONFIDENCE_THRESHOLD, retrieveTopChunk } from "@/lib/corpus";
 
+type AnthropicContentBlock = { type: string; text?: string };
+
 // Server-side citation state shape (no client-only fields).
 export type ServerCitationState =
   | { state: "grounded-crop"; answer: string; cropUrl: string; manual: string; page: number }
@@ -58,9 +60,9 @@ export async function POST(req: Request) {
       ],
     });
 
-    const text = completion.content
-      .filter((block): block is Anthropic.TextBlock => block.type === "text")
-      .map((b) => b.text)
+    const text = (completion.content as AnthropicContentBlock[])
+      .filter((block) => block.type === "text" && typeof block.text === "string")
+      .map((b) => b.text!)
       .join("\n");
 
     // REFUSED sentinel — model said it cannot ground; collapse to refused.
@@ -101,9 +103,6 @@ export async function POST(req: Request) {
     page: meta.page,
   });
 }
-
-// Required for the Anthropic.TextBlock type guard above.
-import type Anthropic from "@anthropic-ai/sdk";
 
 function mockAnswerFor(chunkId: string): string {
   switch (chunkId) {
