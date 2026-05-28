@@ -5,7 +5,7 @@ import {
   getAnthropicClient,
   parseChunkIdFromResponse,
 } from "@/lib/claude";
-import { getChunkMeta, getCropForChunk } from "@/lib/citations";
+import { getCropForChunk } from "@/lib/citations";
 import { CONFIDENCE_THRESHOLD, retrieveTopChunk } from "@/lib/corpus";
 
 type AnthropicContentBlock = { type: string; text?: string };
@@ -79,19 +79,15 @@ export async function POST(req: Request) {
   }
 
   // 4. Route to grounded-crop vs grounded-text based on crop availability.
-  const meta = getChunkMeta(citedChunkId);
-  if (meta == null) {
-    return NextResponse.json<ServerCitationState>({ state: "refused" });
-  }
-
+  //    Manual + page live on the chunk itself — no separate metadata lookup.
   const cropUrl = getCropForChunk(citedChunkId);
   if (cropUrl != null) {
     return NextResponse.json<ServerCitationState>({
       state: "grounded-crop",
       answer,
       cropUrl,
-      manual: meta.manual,
-      page: meta.page,
+      manual: retrieval.chunk.manual,
+      page: retrieval.chunk.page,
     });
   }
 
@@ -99,8 +95,8 @@ export async function POST(req: Request) {
     state: "grounded-text",
     answer,
     excerpt: retrieval.chunk.text,
-    manual: meta.manual,
-    page: meta.page,
+    manual: retrieval.chunk.manual,
+    page: retrieval.chunk.page,
   });
 }
 

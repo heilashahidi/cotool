@@ -17,19 +17,6 @@ export function getCropForChunk(chunkId: string): string | null {
   return CROP_LOOKUP[chunkId] ?? null;
 }
 
-// Manual + page metadata for known chunks. Same lookup pattern; kept
-// separate so the corpus layer can own metadata without owning rendering.
-const CHUNK_META: Record<string, { manual: string; page: number }> = {
-  "carrier-24abc6-fault-tree-cap": {
-    manual: "Carrier 24ABC6 service manual",
-    page: 47,
-  },
-  "carrier-24abc6-parts-table-cap": {
-    manual: "Carrier 24ABC6 service manual",
-    page: 112,
-  },
-};
-
-export function getChunkMeta(chunkId: string): { manual: string; page: number } | null {
-  return CHUNK_META[chunkId] ?? null;
-}
+// Chunk metadata (manual + page) lives on the Chunk itself in lib/corpus.ts —
+// see retrieveTopChunk's return type. Citations.ts only owns the crop-asset
+// mapping; one source of truth per concern.
