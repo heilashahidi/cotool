@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" font-family="Georgia, 'Times New Roman', serif" role="img" aria-label="Carrier 24ABC6 service manual, page 47, fault tree excerpt">
+  <!-- Paper background -->
+  <rect width="600" height="300" fill="#fdfcf9"/>
+  <rect x="0" y="0" width="600" height="300" fill="none" stroke="#e5e7eb" stroke-width="1"/>
+
+  <!-- Page header -->
+  <text x="20" y="28" font-size="12" fill="#94a3b8" font-style="italic">CARRIER 24ABC6 — Service Manual</text>
+  <text x="580" y="28" font-size="12" fill="#94a3b8" font-style="italic" text-anchor="end">47</text>
+  <line x1="20" y1="36" x2="580" y2="36" stroke="#d1d5db" stroke-width="0.5"/>
+
+  <!-- Section heading -->
+  <text x="20" y="68" font-size="14" font-weight="700" fill="#0f172a">4.3 Common Failure Modes — No Cool Air</text>
+
+  <!-- Body text + highlight rectangle on the diagnostic line -->
+  <text x="20" y="98" font-size="13" fill="#1f2937">On 24ABC6 units exhibiting</text>
+
+  <!-- Yellow highlight behind the key diagnostic sentence -->
+  <rect x="18" y="108" width="564" height="76" fill="#fde68a" opacity="0.7" rx="2"/>
+
+  <text x="20" y="125" font-size="13" fill="#0f172a" font-weight="600">no cool air with audible buzzing from the outdoor unit and a</text>
+  <text x="20" y="143" font-size="13" fill="#0f172a" font-weight="600">non-spinning condenser fan, the start capacitor (P/N HC93BA011)</text>
+  <text x="20" y="161" font-size="13" fill="#0f172a" font-weight="600">is the most common point of failure. Inspect the capacitor for</text>
+  <text x="20" y="179" font-size="13" fill="#0f172a" font-weight="600">bulging on the top vent or visible electrolyte discharge.</text>
+
+  <!-- Continuation -->
+  <text x="20" y="208" font-size="13" fill="#1f2937">If the capacitor passes inspection, proceed to §4.4 (contactor).</text>
+  <text x="20" y="226" font-size="13" fill="#1f2937">Failure rate at 7+ years: 38% (field data, 2014–2024).</text>
+
+  <!-- Page footer -->
+  <line x1="20" y1="262" x2="580" y2="262" stroke="#d1d5db" stroke-width="0.5"/>
+  <text x="20" y="280" font-size="10" fill="#9ca3af">© Carrier Corporation — Section 4 Diagnostics</text>
+</svg>
