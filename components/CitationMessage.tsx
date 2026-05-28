@@ -1,3 +1,5 @@
+"use client";
+
 import type { CitationState } from "@/lib/types";
 import { REFUSAL_TEXT } from "@/lib/types";
 

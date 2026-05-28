@@ -54,10 +54,12 @@ export default function CitationStatesDevPage() {
         </Section>
 
         <Section label="State 3 · refused (below confidence threshold or off-manual)">
-          <CitationMessage
-            state="refused"
-            onEscalate={() => alert("Escalate handler — wired up in U6 to log/notify")}
-          />
+          {/*
+            onEscalate omitted intentionally — dev preview is a server component
+            and can't pass function props. The real escalate handler is wired
+            in components/Chat.tsx (a client component).
+          */}
+          <CitationMessage state="refused" />
         </Section>
       </div>
     </div>
