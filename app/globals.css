@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+  background: #f8fafc;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Mobile-first: lock viewport to phone-portrait width on larger screens
+   so the projector-mirrored demo always looks like the field surface. */
+@media (min-width: 480px) {
+  body {
+    max-width: 390px;
+    margin: 0 auto;
+    border-left: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    min-height: 100vh;
+  }
+}
