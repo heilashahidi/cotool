@@ -2,8 +2,6 @@
 
 > AI copilot for HVAC field techs. Photo a unit, get instant diagnostics, generate a customer quote — all from your phone.
 
-Built in 24 hours at [Hackathon Name].
-
 ---
 
 ## What it does
