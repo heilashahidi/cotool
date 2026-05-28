@@ -1,0 +1,159 @@
+# CoTool — Product Requirements Document
+
+**Author:** [Your name]
+**Date:** May 27, 2026
+**Status:** Hackathon MVP — 24 hour build
+
+---
+
+## TL;DR
+
+CoTool is an AI copilot for HVAC field technicians — the tool that goes in the toolbox alongside the multimeter and the gauges. A tech photos a unit's nameplate, voice-describes the problem, and gets senior-tech-level diagnostics grounded in real service manuals. The session ends with an auto-generated customer quote sent by SMS. The product turns a second-year apprentice into someone who performs like a senior journeyman — a 30-year tech in their pocket.
+
+---
+
+## Problem
+
+The skilled trades face a structural labor shortage. Experienced HVAC techs are retiring faster than apprentices can be trained, and the gap is widening every year. The consequences hit on every job:
+
+- An apprentice on a solo call wastes 30–60 minutes per job calling their supervisor, googling model numbers, and guessing at diagnoses.
+- Shops lose 20–40% of revenue to slow quote turnaround — the dreaded *"let me call you back with a price."*
+- Customers sit through long diagnostic visits without clear answers, eroding trust.
+- Tribal knowledge ("this Carrier model always fails at the capacitor first") lives in senior techs' heads and walks out the door at retirement.
+
+## Target user
+
+**Primary:** 2nd–3rd year HVAC apprentices and field techs working at small shops (1–10 trucks).
+**Secondary:** Shop owners who want consistent service quality and faster quote-to-close cycles.
+
+## Hackathon goal
+
+Ship a working demo in 24 hours that closes the loop from *"tech walks up to a broken unit"* to *"customer receives a formatted quote on their phone."*
+
+## Core user flow
+
+1. Tech opens the app on site and photos the outdoor unit's nameplate.
+2. App extracts make, model, serial, manufacture date, tonnage, and refrigerant type. Surfaces known issues for that model.
+3. Tech taps the mic and voice-describes the symptom (e.g., *"no cool air, hearing a buzz outside, fan not spinning"*).
+4. AI returns ranked diagnostic hypotheses with step-by-step troubleshooting, asking one question at a time like a mentor over the shoulder.
+5. Tech reports what they observe. AI confirms diagnosis and recommends parts from the catalog.
+6. App generates a customer-facing quote (parts + labor) at a public URL.
+7. Tech taps "Send" — customer receives an SMS link to review and approve.
+8. Job closes with an auto-generated service report and invoice.
+
+---
+
+## MVP features (must ship)
+
+- Nameplate photo capture (mobile camera) and vision-based extraction
+- Equipment specs display with known-issue summary
+- Voice input via microphone with Whisper transcription
+- Diagnostic chat grounded in service manual content
+- Parts catalog with realistic pricing
+- Customer-facing quote page at a public URL
+
+## Nice-to-have (if time allows)
+
+- SMS delivery via Twilio
+- Job history / past calls list
+- Invoice + service report generation post-job
+- Stripe payment link on the customer quote
+
+## Cut list (in order, drop top-down if behind)
+
+1. Invoice generation
+2. SMS delivery (show quote URL on screen instead)
+3. Job history (one hardcoded job)
+4. Authentication (single hardcoded user)
+5. Multi-manual support (start with one model)
+6. Voice input (fall back to typing)
+
+**Never cut:** nameplate vision, diagnostic chat with manual grounding, quote generation. These three are the entire pitch.
+
+---
+
+## Tech stack
+
+| Layer | Choice | Why |
+|---|---|---|
+| Frontend | Next.js 14 (App Router) + TypeScript + Tailwind | Fast to scaffold, works as PWA on phones |
+| Hosting | Vercel | One-command deploy, free tier |
+| Database | Supabase (Postgres) | Schema + realtime + storage in one |
+| File storage | Supabase Storage | Nameplate photos |
+| AI brain | Anthropic Claude (with vision) | Nameplate OCR + diagnostics + quote gen in one model |
+| Voice | OpenAI Whisper | Best transcription for noisy job sites |
+| SMS (optional) | Twilio | Standard, well-documented |
+| Payments (optional) | Stripe Payment Links | No checkout UI needed |
+
+## Out of scope
+
+Be explicit about what we're NOT building:
+
+- Multi-user / multi-shop accounts
+- Real-time dispatch or scheduling
+- Inventory management
+- Native mobile app (PWA only)
+- Refrigerant tracking or EPA compliance
+- Payroll, timesheet, or commission tracking
+- Marketing site / landing page
+
+---
+
+## Success metrics (for demo day)
+
+- End-to-end demo completes in under 5 minutes on a real phone
+- Vision pipeline correctly extracts model number from at least 4 of 5 test nameplate photos
+- Diagnostic chat returns relevant, manual-grounded suggestions on 3 common failure scenarios (bad capacitor, failed contactor, low refrigerant)
+- Quote output is clean enough to text to a real customer
+
+---
+
+## Demo script (5 minutes)
+
+**Setup:** Print a Carrier nameplate photo and tape it to a coffee cup to play the role of an outdoor unit. You're on a phone in front of the judges.
+
+1. **(0:00)** *"Meet Mike. He's a second-year apprentice on his first solo call. The unit is a 2014 Carrier he's never seen before. Watch."*
+2. **(0:30)** Open the app, photo the nameplate. Wait 3 seconds. Make, model, age, refrigerant, and known issues appear.
+3. **(1:15)** Tap mic. Say: *"Customer says no cool air. I hear a buzz from outside but the fan isn't spinning."*
+4. **(1:45)** AI responds: ranked hypotheses, top suggestion is start capacitor with diagnostic steps.
+5. **(2:30)** Type/say: *"Capacitor is bulged on top."*
+6. **(2:45)** AI confirms, recommends specific part from catalog with price and labor estimate.
+7. **(3:15)** Tap "Generate Quote." Customer-facing quote page loads.
+8. **(3:45)** Tap "Send via SMS." (Or show URL.) Pull out judge's phone if they'll play along.
+9. **(4:15)** Close: *"30 minutes of senior-tech mentorship, delivered in 90 seconds. This is what closes the trades labor gap."*
+10. **(4:30)** Q&A.
+
+---
+
+## Risks and mitigations
+
+| Risk | Mitigation |
+|---|---|
+| Vision accuracy on dirty/old nameplates | Add retry + manual entry fallback |
+| Whisper latency on long voice notes | Cap recording at 30 seconds |
+| Hallucinated part numbers | System prompt restricts AI to provided catalog only |
+| Venue wifi failure during demo | Pre-record a backup demo video |
+| API rate limits at 3am | Add credit cards to all providers tonight |
+
+---
+
+## Build schedule (24 hours)
+
+| Hours | Phase | Output |
+|---|---|---|
+| 0–2 | Skeleton | Next.js deployed, Supabase schema, camera capture working |
+| 2–5 | Nameplate vision | Photo → Claude → structured equipment data |
+| 5–9 | Diagnostic chat | Voice → Whisper → grounded chat UI |
+| 9–12 | Parts + quote builder | Catalog wired in, quote accumulates |
+| 12–15 | Customer quote page | Public quote URL, optional SMS |
+| 15–18 | Polish hero flow | Loading states, error handling, animations |
+| 18–21 | Invoice + history | Stretch goals |
+| 21–23 | Demo rehearsal | Seed data, run script 3x, record backup video |
+| 23–24 | Buffer | Fix the thing that broke |
+
+---
+
+## Open questions
+
+- [ ] Which 3 manuals to include in the knowledge base?
+- [ ] Demo nameplate — print a real photo, or use a physical unit?
