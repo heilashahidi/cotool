@@ -1,7 +1,7 @@
 ---
 title: "feat: Citation-first UX for diagnostic chat"
 type: feat
-status: active
+status: completed
 date: 2026-05-27
 origin: docs/brainstorms/2026-05-27-citation-first-ux-requirements.md
 ---
